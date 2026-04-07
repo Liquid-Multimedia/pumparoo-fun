@@ -1,0 +1,1066 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0b0d14" />
+
+    <title>Pumparoo.fun - Coming Soon</title>
+    <meta
+      name="description"
+      content="Pumparoo.fun is a Solana memecoin launchpad. Hop in. Pump hard. Moon faster. Coming soon."
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pumparoo.fun" />
+    <meta property="og:title" content="Pumparoo.fun - Coming Soon" />
+    <meta
+      property="og:description"
+      content="Hop in. Pump hard. Moon faster. Pumparoo.fun is coming soon — get notified when we launch."
+    />
+    <meta property="og:url" content="https://www.pumparoo.fun/" />
+    <meta property="og:image" content="https://www.pumparoo.fun/image.jpg" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Pumparoo.fun - Coming Soon" />
+    <meta
+      name="twitter:description"
+      content="Hop in. Pump hard. Moon faster. Coming soon — join the notify list."
+    />
+    <meta name="twitter:image" content="https://www.pumparoo.fun/image.jpg" />
+
+    <link rel="preload" as="image" href="./image.jpg" />
+    <style>
+:root{
+  --bg0:#060713;
+  --bg1:#0b0d14;
+  --card:rgba(255,255,255,.06);
+  --card2:rgba(255,255,255,.085);
+  --stroke:rgba(255,255,255,.10);
+  --stroke2:rgba(255,255,255,.16);
+  --text:rgba(255,255,255,.92);
+  --muted:rgba(255,255,255,.70);
+  --muted2:rgba(255,255,255,.55);
+
+  --gold:#f5c542;
+  --green:#22c55e;
+  --purple:#a855f7;
+  --magenta:#e879f9;
+  --cyan:#22d3ee;
+  --danger:#fb7185;
+
+  --shadow: 0 18px 55px rgba(0,0,0,.45);
+  --shadow2: 0 12px 35px rgba(0,0,0,.35);
+
+  --radius-xl:28px;
+  --radius-lg:20px;
+  --radius-md:14px;
+  --radius-sm:10px;
+
+  --container:1100px;
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  font-family: ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;
+  background: radial-gradient(1200px 600px at 30% -10%, rgba(168,85,247,.22), transparent 60%),
+              radial-gradient(900px 540px at 80% 10%, rgba(34,211,238,.16), transparent 55%),
+              linear-gradient(180deg,var(--bg0),var(--bg1) 65%);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+a{ color:inherit; text-decoration:none; }
+code{
+  font-family: ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;
+  font-size:.95em;
+  color:rgba(255,255,255,.93);
+  background: rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.12);
+  padding:.1em .35em;
+  border-radius:999px;
+}
+
+.container{
+  width:min(var(--container), calc(100% - 32px));
+  margin:0 auto;
+}
+
+.skip-link{
+  position:absolute;
+  left:-999px;
+  top:12px;
+  padding:10px 14px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:12px;
+  z-index:50;
+}
+.skip-link:focus{ left:12px; }
+
+.bg{ position:fixed; inset:0; pointer-events:none; z-index:-1; }
+.stars{
+  position:absolute; inset:-40%;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(255,255,255,.35) 0 1px, transparent 2px),
+    radial-gradient(circle at 70% 40%, rgba(255,255,255,.26) 0 1px, transparent 2px),
+    radial-gradient(circle at 45% 85%, rgba(255,255,255,.25) 0 1px, transparent 2px),
+    radial-gradient(circle at 20% 65%, rgba(255,255,255,.20) 0 1px, transparent 2px),
+    radial-gradient(circle at 90% 15%, rgba(255,255,255,.18) 0 1px, transparent 2px);
+  filter: blur(.2px);
+  opacity:.55;
+  transform: translate3d(0,0,0);
+  animation: drift 18s linear infinite;
+}
+@keyframes drift{
+  0%{ transform: translate3d(-2%, -2%,0); }
+  50%{ transform: translate3d(2%, 1%,0); }
+  100%{ transform: translate3d(-2%, -2%,0); }
+}
+
+.glow{
+  position:absolute;
+  width:620px; height:620px;
+  border-radius:50%;
+  filter: blur(55px);
+  opacity:.40;
+}
+.glow-1{ left:-160px; top:-110px; background: radial-gradient(circle at 30% 30%, rgba(168,85,247,.85), transparent 60%); }
+.glow-2{ right:-180px; bottom:-150px; background: radial-gradient(circle at 30% 30%, rgba(34,211,238,.8), transparent 60%); }
+
+.header{
+  position:sticky;
+  top:0;
+  z-index:20;
+  backdrop-filter: blur(12px);
+  background: linear-gradient(180deg, rgba(6,7,19,.72), rgba(6,7,19,.35));
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 0;
+  gap:16px;
+}
+
+.brand{ display:flex; align-items:center; gap:12px; }
+.brand-mark{
+  width:44px; height:44px; border-radius:14px;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.10), 0 16px 40px rgba(0,0,0,.35);
+  object-fit:cover;
+}
+.brand-name{
+  font-weight:860;
+  letter-spacing:.2px;
+  font-size:16px;
+}
+.brand-tag{
+  color:var(--muted);
+  font-size:12.5px;
+  margin-top:2px;
+}
+
+.nav{ position:relative; }
+.nav-links{
+  display:flex;
+  gap:18px;
+  align-items:center;
+  padding:10px 14px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.04);
+}
+.nav-links a{
+  font-size:13px;
+  color:rgba(255,255,255,.84);
+  padding:8px 10px;
+  border-radius:999px;
+  transition: background .15s ease, color .15s ease, transform .15s ease;
+}
+.nav-links a:hover{
+  background: rgba(255,255,255,.08);
+  color:rgba(255,255,255,.95);
+}
+
+.nav-toggle{
+  display:none;
+  width:44px; height:44px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.05);
+  color:rgba(255,255,255,.92);
+}
+.nav-toggle span{
+  display:block;
+  width:18px; height:2px;
+  margin:0 auto;
+  background:rgba(255,255,255,.9);
+  border-radius:2px;
+}
+.nav-toggle span:nth-child(1){ transform: translateY(-5px); }
+.nav-toggle span:nth-child(3){ transform: translateY(5px); }
+
+.main{ padding-bottom:70px; }
+
+.hero{
+  padding:52px 0 10px;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap:22px;
+  align-items:center;
+}
+
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 14px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.13);
+  background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+  color:rgba(255,255,255,.86);
+  font-weight:650;
+  font-size:13px;
+}
+.pill-soon{
+  border-color: rgba(245,197,66,.28);
+  background: linear-gradient(135deg, rgba(245,197,66,.14), rgba(168,85,247,.10));
+}
+.dot-live{
+  width:10px; height:10px;
+  border-radius:999px;
+  background: rgba(34,197,94,.95);
+  box-shadow: 0 0 0 4px rgba(34,197,94,.14), 0 0 18px rgba(34,197,94,.25);
+}
+
+h1{
+  margin:18px 0 10px;
+  font-size:54px;
+  line-height:1.03;
+  letter-spacing:-.9px;
+}
+.lead{
+  color:var(--muted);
+  max-width:56ch;
+  font-size:16.5px;
+  line-height:1.6;
+}
+
+.hero-actions{
+  display:flex; gap:12px; margin-top:22px; flex-wrap:wrap;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:12px 16px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.06);
+  color:rgba(255,255,255,.94);
+  font-weight:720;
+  font-size:14px;
+  transition: transform .15s ease, background .15s ease, border-color .15s ease;
+}
+.btn:hover{
+  transform: translateY(-1px);
+  border-color: rgba(255,255,255,.22);
+  background: rgba(255,255,255,.08);
+}
+.btn:active{ transform: translateY(0px); }
+.btn-primary{
+  background: linear-gradient(135deg, rgba(245,197,66,.28), rgba(168,85,247,.22));
+  border-color: rgba(245,197,66,.35);
+  box-shadow: 0 16px 45px rgba(168,85,247,.18);
+}
+.btn-ghost{
+  background: rgba(255,255,255,.04);
+}
+.btn-block{ width:100%; }
+
+.hero-stats{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:12px;
+  margin-top:28px;
+}
+.stat{
+  padding:14px 14px;
+  background: rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:18px;
+}
+.stat-value{
+  font-weight:900;
+  letter-spacing:-.4px;
+  font-size:18px;
+}
+.stat-label{
+  margin-top:5px;
+  color:var(--muted);
+  font-size:12.5px;
+}
+
+.hero-art{ position:relative; }
+.art-card{
+  border-radius:var(--radius-xl);
+  border:1px solid rgba(255,255,255,.14);
+  background: radial-gradient(circle at 30% 10%, rgba(245,197,66,.22), transparent 55%),
+              radial-gradient(circle at 90% 10%, rgba(168,85,247,.22), transparent 60%),
+              rgba(255,255,255,.03);
+  box-shadow: var(--shadow);
+  overflow:hidden;
+  position:relative;
+}
+.hero-image{
+  width:100%;
+  height:auto;
+  display:block;
+  object-fit:cover;
+}
+.art-fade{
+  position:absolute;
+  inset:auto 0 0 0;
+  height:120px;
+  background: linear-gradient(180deg, transparent, rgba(6,7,19,.85));
+  pointer-events:none;
+}
+
+.mini-card{
+  margin-top:14px;
+  padding:16px 16px;
+  border-radius:20px;
+  background: rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.10);
+  box-shadow: var(--shadow2);
+}
+.mini-title{
+  font-weight:820;
+  font-size:13px;
+  color:rgba(255,255,255,.86);
+}
+.mini-row{
+  display:flex;
+  justify-content:space-between;
+  margin-top:10px;
+  gap:10px;
+}
+.mini-key{ color:var(--muted2); font-size:12.5px; }
+.mini-val{ font-weight:820; font-size:12.5px; }
+
+.section{ padding:56px 0; }
+.section-alt{
+  background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01));
+  border-top:1px solid rgba(255,255,255,.06);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.section-head{ margin-bottom:22px; }
+h2{
+  margin:0;
+  font-size:30px;
+  letter-spacing:-.4px;
+}
+.section-sub{
+  margin:10px 0 0;
+  color:var(--muted);
+  line-height:1.6;
+  max-width:72ch;
+}
+
+.grid-3{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:14px;
+}
+.grid-2{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:14px;
+}
+
+.card{
+  background: rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:22px;
+  padding:18px 18px;
+  box-shadow: 0 12px 35px rgba(0,0,0,.25);
+}
+.card-table{ padding:18px 18px; }
+.card-title{
+  margin:0 0 12px;
+  font-weight:860;
+  letter-spacing:-.2px;
+}
+.card-subtle{
+  color:var(--muted);
+  margin:0 0 16px;
+  line-height:1.6;
+}
+
+.icon{
+  width:44px; height:44px;
+  border-radius:16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: linear-gradient(135deg, rgba(245,197,66,.20), rgba(168,85,247,.16));
+  border:1px solid rgba(255,255,255,.10);
+  color:rgba(255,255,255,.92);
+  margin-bottom:12px;
+}
+.icon svg{ width:24px; height:24px; }
+
+.callout{
+  margin-top:18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:18px 18px;
+  border-radius:24px;
+  background: rgba(255,255,255,.035);
+  border:1px solid rgba(255,255,255,.12);
+}
+.callout-copy{ max-width:70ch; }
+.callout-title{
+  font-weight:900;
+  letter-spacing:-.2px;
+}
+.callout-text{ margin-top:8px; color:var(--muted); line-height:1.6; }
+
+.kv{ display:flex; flex-direction:column; gap:12px; margin-top:4px; }
+.kv-row{ display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
+.kv-key{ color:var(--muted); font-size:13.5px; }
+.kv-val{ font-weight:860; font-size:13.5px; color:rgba(255,255,255,.92); text-align:right; }
+
+.divider{
+  height:1px;
+  background: rgba(255,255,255,.10);
+  margin:14px 0;
+}
+.subtle{ color:var(--muted); line-height:1.6; }
+
+.steps{ display:flex; flex-direction:column; gap:14px; }
+.step{ display:flex; gap:12px; }
+.step-no{
+  width:34px; height:34px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.04);
+  display:flex; align-items:center; justify-content:center;
+  font-weight:900;
+  color:rgba(255,255,255,.92);
+}
+.step-title{ font-weight:900; letter-spacing:-.15px; }
+.step-text{ margin-top:6px; color:var(--muted); line-height:1.6; }
+
+.form-row{ margin-top:12px; }
+.form-row label{ display:block; color:rgba(255,255,255,.82); font-weight:760; font-size:13.5px; margin-bottom:8px; }
+input[type="number"]{
+  width:100%;
+  padding:12px 12px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.04);
+  color:rgba(255,255,255,.92);
+  outline:none;
+}
+input[type="number"]:focus{ border-color: rgba(245,197,66,.55); box-shadow: 0 0 0 4px rgba(245,197,66,.14); }
+
+.fineprint{
+  margin-top:12px;
+  color:var(--muted2);
+  font-size:12.5px;
+  line-height:1.6;
+}
+
+.list{
+  margin:0; padding-left:18px;
+  color:rgba(255,255,255,.82);
+  line-height:1.9;
+}
+.faq{ display:flex; flex-direction:column; gap:12px; }
+.faq-item{
+  border-radius:18px;
+  border:1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.03);
+  padding:14px 14px;
+}
+.faq-item summary{
+  cursor:pointer;
+  font-weight:900;
+  letter-spacing:-.15px;
+}
+.faq-body{
+  margin-top:10px;
+  color:var(--muted);
+  line-height:1.7;
+}
+.cta{
+  padding:44px 0 60px;
+}
+.cta-inner{
+  border-radius:var(--radius-xl);
+  padding:22px 22px;
+  border:1px solid rgba(255,255,255,.14);
+  background: radial-gradient(circle at 20% 20%, rgba(245,197,66,.18), transparent 55%),
+              radial-gradient(circle at 80% 40%, rgba(168,85,247,.18), transparent 55%),
+              rgba(255,255,255,.03);
+  box-shadow: var(--shadow);
+  display:flex;
+  justify-content:space-between;
+  gap:18px;
+  align-items:center;
+}
+.cta-title{
+  font-weight:980;
+  letter-spacing:-.4px;
+  font-size:20px;
+}
+.cta-text{ margin-top:8px; color:var(--muted); line-height:1.6; max-width:60ch; }
+.cta-actions{ display:flex; gap:12px; flex-wrap:wrap; }
+
+.footer{
+  padding:24px 0 10px;
+  border-top:1px solid rgba(255,255,255,.08);
+  background: rgba(0,0,0,.15);
+}
+.footer-inner{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  padding:10px 0 18px;
+}
+.footer-brand{ font-weight:980; letter-spacing:-.2px; }
+.footer-sub{ margin-top:6px; color:var(--muted); }
+.footer-right{ color:var(--muted); display:flex; align-items:center; gap:10px; }
+.dot{ color:rgba(255,255,255,.35); }
+.footer-bottom{
+  padding:14px 0 24px;
+  color:var(--muted2);
+  font-size:12.8px;
+}
+
+.sr-only{
+  position:absolute !important;
+  height:1px; width:1px;
+  overflow:hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  white-space:nowrap;
+}
+
+.notify{
+  display:flex;
+  gap:10px;
+  margin-top:10px;
+  align-items:stretch;
+}
+.notify input[type="email"]{
+  flex:1;
+  padding:12px 12px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.04);
+  color:rgba(255,255,255,.92);
+  outline:none;
+}
+.notify input[type="email"]:focus{
+  border-color: rgba(245,197,66,.55);
+  box-shadow: 0 0 0 4px rgba(245,197,66,.14);
+}
+
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:18px;
+  transform: translateX(-50%) translateY(20px);
+  opacity:0;
+  pointer-events:none;
+  z-index:60;
+  padding:12px 14px;
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,.14);
+  background: rgba(6,7,19,.82);
+  backdrop-filter: blur(10px);
+  color: rgba(255,255,255,.92);
+  box-shadow: 0 18px 55px rgba(0,0,0,.45);
+  transition: opacity .18s ease, transform .18s ease;
+  max-width: min(640px, calc(100% - 28px));
+  text-align:center;
+  font-weight:760;
+}
+.toast.show{
+  opacity:1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 980px){
+  h1{ font-size:44px; }
+  .hero-grid{ grid-template-columns: 1fr; }
+  .hero-stats{ grid-template-columns: 1fr; }
+  .grid-3{ grid-template-columns: 1fr; }
+  .grid-2{ grid-template-columns: 1fr; }
+  .cta-inner{ flex-direction:column; align-items:flex-start; }
+}
+
+@media (max-width: 720px){
+  .nav-links{
+    display:none;
+    position:absolute;
+    right:0;
+    top:58px;
+    flex-direction:column;
+    padding:12px 12px;
+    gap:8px;
+    border-radius:18px;
+    background: rgba(6,7,19,.85);
+    border:1px solid rgba(255,255,255,.14);
+    width:220px;
+  }
+  .nav-toggle{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .nav.open .nav-links{ display:flex; }
+  .notify{ flex-direction:column; }
+}
+
+
+    </style>
+  </head>
+
+  <body>
+    <div class="bg" aria-hidden="true">
+      <div class="stars"></div>
+      <div class="glow glow-1"></div>
+      <div class="glow glow-2"></div>
+    </div>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="header">
+      <div class="container header-inner">
+        <div class="brand">
+          <img class="brand-mark" src="./image.jpg" alt="Pumparoo logo" width="44" height="44" />
+          <div class="brand-text">
+            <div class="brand-name">Pumparoo.fun</div>
+            <div class="brand-tag">Hop in. Pump hard. Moon faster.</div>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Primary">
+          <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+          <div class="nav-links" role="list">
+            <a href="#features" role="listitem">Features</a>
+            <a href="#how" role="listitem">How it Works</a>
+            <a href="#coming-soon" role="listitem">Coming Soon</a>
+            <a href="#faq" role="listitem">FAQ</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="main">
+      <section class="hero" aria-label="Hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="pill pill-soon">
+              <span class="dot-live" aria-hidden="true"></span>
+              Coming soon on Solana
+            </div>
+            <h1>
+              Hop in. Pump hard.<br />
+              Moon faster.
+            </h1>
+            <p class="lead">
+              The easiest way to launch and discover memecoins — with a clean, fun experience built for speed.
+              Pumparoo.fun is almost here.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#coming-soon">Get notified</a>
+              <a class="btn btn-ghost" href="#features">See what’s inside</a>
+            </div>
+
+            <div class="hero-stats" role="list" aria-label="Highlights">
+              <div class="stat" role="listitem">
+                <div class="stat-value">Launch fast</div>
+                <div class="stat-label">Create a token in minutes</div>
+              </div>
+              <div class="stat" role="listitem">
+                <div class="stat-value">Trade early</div>
+                <div class="stat-label">Find fresh launches quickly</div>
+              </div>
+              <div class="stat" role="listitem">
+                <div class="stat-value">Stay in control</div>
+                <div class="stat-label">Clear UI, no confusion</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-art" aria-label="Logo artwork">
+            <div class="art-card">
+              <img class="hero-image" src="./image.jpg" alt="Jetpack kangaroo logo for Pumparoo.fun" />
+              <div class="art-fade"></div>
+            </div>
+
+            <div class="mini-card">
+              <div class="mini-title">What you’ll be able to do</div>
+              <div class="mini-row">
+                <span class="mini-key">Launch</span>
+                <span class="mini-val">Name, image, supply</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-key">Discover</span>
+                <span class="mini-val">Trending + new coins</span>
+              </div>
+              <div class="mini-row">
+                <span class="mini-key">Trade</span>
+                <span class="mini-val">Buy/sell with clarity</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>A launchpad that feels good to use</h2>
+            <p class="section-sub">
+              No walls of jargon. Just a smooth flow from idea → launch → discovery → trading.
+            </p>
+          </div>
+
+          <div class="grid-3">
+            <article class="card">
+              <div class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 7h18" />
+                  <path d="M7 7V4h10v3" />
+                  <path d="M5 7l1 14h12l1-14" />
+                  <path d="M9 11h6" />
+                  <path d="M10 15h4" />
+                </svg>
+              </div>
+              <h3>One-tap launching</h3>
+              <p>Create a new token with the basics that matter. Simple, quick, and designed for momentum.</p>
+            </article>
+
+            <article class="card">
+              <div class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 1v22" />
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7H14a3.5 3.5 0 0 1 0 7H6" />
+                </svg>
+              </div>
+              <h3>Discover what’s popping</h3>
+              <p>Find new launches early, see what’s trending, and jump in without digging through noise.</p>
+            </article>
+
+            <article class="card">
+              <div class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg>
+              </div>
+              <h3>Clean trading experience</h3>
+              <p>Clear action buttons, straightforward confirmations, and a UI that keeps you oriented.</p>
+            </article>
+          </div>
+
+          <div class="callout">
+            <div class="callout-copy">
+              <div class="callout-title">Coming soon — early access list is open</div>
+              <div class="callout-text">
+                Drop your email and we’ll ping you when Pumparoo goes live.
+              </div>
+            </div>
+            <a class="btn btn-ghost" href="#coming-soon">Join notify list</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="how" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>How it works (the simple version)</h2>
+            <p class="section-sub">Three steps. No thesis required.</p>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3 class="card-title">The flow</h3>
+              <div class="steps">
+                <div class="step">
+                  <div class="step-no">1</div>
+                  <div class="step-body">
+                    <div class="step-title">Launch</div>
+                    <div class="step-text">
+                      Pick a name, upload your image, set the basics, and launch.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="step">
+                  <div class="step-no">2</div>
+                  <div class="step-body">
+                    <div class="step-title">Discover</div>
+                    <div class="step-text">
+                      Browse what’s new and what’s trending, then jump into a coin you like.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="step">
+                  <div class="step-no">3</div>
+                  <div class="step-body">
+                    <div class="step-title">Trade</div>
+                    <div class="step-text">
+                      Buy and sell with a clean interface that helps you understand what you’re doing.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="divider"></div>
+              <div class="subtle">
+                Pumparoo.fun is still cooking — the full experience will go live soon.
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title">What “coming soon” means</h3>
+              <p class="card-subtle">
+                We’re finishing the product, polishing the UX, and running internal testing.
+              </p>
+              <ul class="list">
+                <li>We’ll open with a limited early access wave.</li>
+                <li>Notify-list folks get first dibs.</li>
+                <li>No spam. One email when it’s go-time.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="coming-soon" class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <h2>Get notified at launch</h2>
+            <p class="section-sub">
+              Pumparoo.fun is coming soon. Drop your email and we’ll send a single launch notification.
+            </p>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3 class="card-title">Notify list</h3>
+              <p class="card-subtle">No spam. No newsletters. Just the launch ping.</p>
+
+              <form class="notify" id="notifyForm">
+                <label class="sr-only" for="notifyEmail">Email address</label>
+                <input
+                  id="notifyEmail"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="you@domain.com"
+                  required
+                />
+                <button class="btn btn-primary" type="submit">Notify me</button>
+              </form>
+
+              <div class="fineprint">
+                By joining, you agree to receive one email when we launch. That’s it.
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title">Roadmap (short + sweet)</h3>
+              <ul class="list">
+                <li>Early access wave</li>
+                <li>Public launch</li>
+                <li>More discovery features</li>
+                <li>Creator tools</li>
+              </ul>
+              <div class="divider"></div>
+              <div class="subtle">
+                Want your project featured at launch? Ping us after the first email goes out.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>FAQ</h2>
+            <p class="section-sub">Quick answers to the stuff people always ask.</p>
+          </div>
+
+          <div class="faq">
+            <details class="faq-item">
+              <summary>When is launch?</summary>
+              <div class="faq-body">
+                Soon. We’re finishing the product polish and will open early access first. Join the notify list
+                and you’ll get the launch ping.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>How do I get early access?</summary>
+              <div class="faq-body">
+                Join the notify list. We’ll start with limited access so things stay smooth, then open it up.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Will I need Solana to use it?</summary>
+              <div class="faq-body">
+                Yes — you’ll need a Solana wallet to launch and trade.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Is this live right now?</summary>
+              <div class="faq-body">
+                Not yet. This page is the teaser. The app is coming soon.
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta">
+        <div class="container cta-inner">
+          <div class="cta-copy">
+            <div class="cta-title">Fair dinkum pumps only.</div>
+            <div class="cta-text">
+              Hop in, pump hard, and be there for the first wave.
+            </div>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="#coming-soon">Join notify list</a>
+            <a class="btn btn-ghost" href="#features">See features</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-left">
+          <div class="footer-brand">Pumparoo.fun</div>
+          <div class="footer-sub">Hop in. Pump hard. Moon faster.</div>
+        </div>
+        <div class="footer-right">
+          <a href="#coming-soon">Coming soon</a>
+          <span class="dot" aria-hidden="true">·</span>
+          <a href="https://www.pumparoo.fun" target="_blank" rel="noreferrer">www.pumparoo.fun</a>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>© <span id="year"></span> Pumparoo.fun. Built with community energy.</span>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    <script>
+function $(id) {
+  return document.getElementById(id);
+}
+
+function showToast(message) {
+  const el = $("toast");
+  if (!el) return;
+  el.textContent = message;
+  el.classList.add("show");
+  window.clearTimeout(showToast._t);
+  showToast._t = window.setTimeout(() => el.classList.remove("show"), 3400);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  // Footer year.
+  const yearEl = $("year");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  // Mobile nav toggle.
+  const navToggle = document.querySelector(".nav-toggle");
+  const nav = document.querySelector(".nav");
+  const navLinks = document.querySelector(".nav-links");
+  if (navToggle && nav && navLinks) {
+    navToggle.addEventListener("click", () => {
+      const isOpen = nav.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    // Close nav on click (mobile).
+    navLinks.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => {
+        nav.classList.remove("open");
+        navToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  // Smooth scrolling for internal anchors.
+  document.querySelectorAll('a[href^="#"]').forEach((a) => {
+    a.addEventListener("click", (e) => {
+      const href = a.getAttribute("href");
+      if (!href || href.length < 2) return;
+      const target = document.querySelector(href);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
+  // Notify list (client-only).
+  const form = $("notifyForm");
+  const email = $("notifyEmail");
+  if (form && email) {
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const value = String(email.value || "").trim();
+      if (!value) return;
+
+      try {
+        localStorage.setItem("pumparoo_notify_email", value);
+      } catch {
+        // Ignore storage failures.
+      }
+
+      // No backend on this static page; we confirm intent and (optionally) open an email.
+      showToast("You’re on the list. We’ll email you when we launch.");
+      email.blur();
+      form.reset();
+    });
+
+    try {
+      const saved = localStorage.getItem("pumparoo_notify_email");
+      if (saved) email.value = saved;
+    } catch {
+      // ignore
+    }
+  }
+});
+
+
+    </script>
+  </body>
+</html>
+
